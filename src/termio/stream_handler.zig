@@ -113,8 +113,12 @@ pub const StreamHandler = struct {
         self.default_cursor_style = config.cursor_style;
         self.default_cursor_blink = config.cursor_blink;
 
-        // If our cursor is the default, then we update it immediately.
-        if (self.default_cursor) self.setCursorStyle(.default) catch |err| {
+        // limux fork: always reapply on config reload, even if the shell
+        // previously sent DECSCUSR. Upstream guards this with `if
+        // (self.default_cursor)` so shell-initiated cursor changes survive
+        // config reloads, but limux exposes a settings UI where an explicit
+        // user pick must override the shell's last DECSCUSR.
+        self.setCursorStyle(.default) catch |err| {
             log.warn("failed to set default cursor style: {}", .{err});
         };
 
