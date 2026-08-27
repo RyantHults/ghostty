@@ -182,6 +182,9 @@ pub fn build(b: *std.Build) !void {
         // This is NOT libghostty (even though its named that for historical
         // reasons). It is just the glue between Ghostty GUI on macOS and
         // the full Ghostty GUI core.
+        // Embedded libghostty builds also need the generated shell-integration
+        // and terminfo resources for runtimes such as limux.
+        resources.install();
         const lib_shared = try buildpkg.GhosttyLib.initShared(b, &deps);
         const lib_static = try buildpkg.GhosttyLib.initStatic(b, &deps);
 
